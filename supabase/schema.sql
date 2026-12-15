@@ -82,37 +82,10 @@ for all using (true) with check (true);
 create policy "game_actions_open_all" on public.game_actions
 for all using (true) with check (true);
 
-insert into public.internal_users (username, display_name, password, role, active)
-values
-  ('mestre', 'Mestre', '123456', 'master', true),
-  ('joao', 'Joao', '1234', 'player', true),
-  ('milena', 'Milena', '1234', 'player', true),
-  ('rayanne', 'Rayanne', '1234', 'player', true),
-  ('daniel', 'Daniel', '1234', 'player', true),
-  ('barbara', 'Barbara', '1234', 'player', true),
-  ('weslley', 'Weslley', '1234', 'player', true)
-on conflict (username) do update
-set
-  display_name = excluded.display_name,
-  password = excluded.password,
-  role = excluded.role,
-  active = excluded.active;
-
-with room_seed as (
-  insert into public.game_rooms (name, created_by, game_mode, game_state, status, turn_order, current_turn_index)
-  values ('Sessao Principal', 'mestre', 'short', '{}'::jsonb, 'waiting', '{}', 0)
-  on conflict (name) do update
-  set updated_at = now()
-  returning id
-)
-insert into public.room_players (room_id, username, chips, is_ready)
-select room_seed.id, user_seed.username, 1, false
-from room_seed
-cross join (
-  select unnest(array['joao','milena','rayanne','daniel','barbara','weslley']) as username
-) as user_seed
-on conflict (room_id, username) do update
-set chips = excluded.chips, is_ready = excluded.is_ready;
+-- Acessos internos NAO sao semeados por este script.
+-- Crie o usuario mestre e os jogadores fora do repositorio (SQL Editor do
+-- Supabase ou painel do app), com senhas fortes definidas localmente.
+-- Nunca versione senhas reais neste arquivo.
 
 do $$
 begin

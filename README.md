@@ -10,7 +10,7 @@ Dashboard web em tempo real para noite de jogos usando React + Supabase.
   - cadastrar jogadores internos
   - adicionar/remover jogadores de uma sessao
 - Jogadores cadastrados pelo mestre, sem cadastro publico.
-- Sessao inicial semeada pelo script de schema (ajuste os jogadores no seu banco).
+- Acessos criados fora do repositorio, com senhas definidas localmente.
 - Modo pronto: quando todos da sessao marcam pronto, a partida inicia automaticamente com ordem aleatoria.
 - Turno em tempo real: quem joga agora e quem joga depois.
 - Fluxo de mesa fisica: cada jogador inicia com 1 ponto e sem cartas; no turno, registra no dashboard a carta puxada no baralho real.
@@ -30,7 +30,7 @@ Dashboard web em tempo real para noite de jogos usando React + Supabase.
 
 1. Abra o SQL Editor do seu projeto Supabase.
 2. Execute o script [supabase/schema.sql](./supabase/schema.sql).
-3. Confirme que as tabelas foram criadas e que a sessao inicial foi semeada.
+3. Confirme que as tabelas foram criadas e crie os acessos (mestre/jogadores) fora do repositorio, com senhas fortes definidas localmente.
 
 ### Banco ja existente (migracao rapida)
 
