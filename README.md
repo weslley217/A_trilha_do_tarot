@@ -5,18 +5,12 @@ Dashboard web em tempo real para noite de jogos usando React + Supabase.
 ## O que o projeto entrega
 
 - Login interno sem cadastro publico.
-- Usuario mestre (`mestre / 123456`) com aba mestre para:
+- Usuario mestre (credenciais definidas localmente, fora do repositorio) com aba mestre para:
   - criar sessoes de jogo
   - cadastrar jogadores internos
   - adicionar/remover jogadores de uma sessao
-- Jogadores com senha padrao `1234`.
-- Sessao inicial ja criada: **Sessao Principal** com:
-  - Joao
-  - Milena
-  - Rayanne
-  - Daniel
-  - Barbara
-  - Weslley
+- Jogadores cadastrados pelo mestre, sem cadastro publico.
+- Sessao inicial semeada pelo script de schema (ajuste os jogadores no seu banco).
 - Modo pronto: quando todos da sessao marcam pronto, a partida inicia automaticamente com ordem aleatoria.
 - Turno em tempo real: quem joga agora e quem joga depois.
 - Fluxo de mesa fisica: cada jogador inicia com 1 ponto e sem cartas; no turno, registra no dashboard a carta puxada no baralho real.
@@ -48,11 +42,11 @@ Sem essa migracao, o app entra em modo de compatibilidade automaticamente.
 
 ## Variaveis de ambiente
 
-Use o arquivo `.env.local` (ja criado localmente) ou copie de `.env.example`.
+Copie `.env.example` para `.env.local` e preencha com os dados do seu projeto Supabase. Nunca commite valores reais.
 
 ```bash
-VITE_SUPABASE_URL=https://hmqznjjfzllkxeqqjrzm.supabase.co
-VITE_SUPABASE_ANON_KEY=sb_publishable_iqgn7xc6giRLAFEKiDfnHA_rzkErpeH
+VITE_SUPABASE_URL=https://seu-projeto.supabase.co
+VITE_SUPABASE_ANON_KEY=sua-anon-key
 ```
 
 > Importante: a secret key do Supabase **nao** deve ser usada no frontend nem commitada no Git.
@@ -79,19 +73,6 @@ npm run build
    - `VITE_SUPABASE_ANON_KEY`
 4. Deploy.
 
-## Credenciais iniciais
+## Acesso
 
-- Mestre:
-  - login: `mestre`
-  - senha: `123456`
-- Jogadores:
-  - `joao`
-  - `milena`
-  - `rayanne`
-  - `daniel`
-  - `barbara`
-  - `weslley`
-  - senha de todos: `1234`
-
-Tambem e possivel entrar pelo nome exibido (ex.: `Milena`).
-
+Sem cadastro publico: o mestre cadastra os jogadores. Credenciais iniciais devem ser definidas no seu banco/ambiente local e nao devem ser publicadas neste repositorio.
